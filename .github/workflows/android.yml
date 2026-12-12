@@ -1,0 +1,17 @@
+
+name: Kelly Engine Android
+
+on:
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  android:
+    uses: ./.github/workflows/build.yml
+    with:
+      name: Android-PNG
+      os: ubuntu-22.04
+      buildArgs: "android -final -D officialBuild"
+      artifactName: KellyEngine-Android
+      artifactPath: "export/release/android/bin/app/build/outputs/apk/release/*.apk"
